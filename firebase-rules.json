@@ -1,0 +1,31 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "sylwester": {
+      ".read": true,
+      "themes": {
+        "$t": {
+          ".write": "!data.exists() && newData.exists()",
+          ".validate": "$t.matches(/^(hp|lotr|witcher|disney|duel)$/) && newData.hasChildren(['pair', 'name', 'device']) && newData.child('name').isString() && newData.child('name').val().length <= 40 && newData.parent().parent().child('pairs').child(newData.child('pair').val()).val() === $t && newData.parent().parent().child('devices').child(newData.child('device').val()).val() === newData.child('pair').val()"
+        }
+      },
+      "pairs": {
+        "$p": {
+          ".write": "!data.exists() && newData.exists()",
+          ".validate": "newData.isString() && $p.length <= 80 && newData.parent().parent().child('themes').child(newData.val()).child('pair').val() === $p"
+        }
+      },
+      "devices": {
+        "$d": {
+          ".write": "!data.exists() && newData.exists()",
+          ".validate": "newData.isString() && $d.length <= 64 && newData.parent().parent().child('pairs').child(newData.val()).exists()"
+        }
+      },
+      "variant": {
+        ".write": "newData.exists() && root.child('sylwester/themes/duel').exists()",
+        ".validate": "newData.val() === 'west' || newData.val() === 'cyber'"
+      }
+    }
+  }
+}
